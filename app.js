@@ -187,6 +187,7 @@ function renderQuiz() {
 //   previousEnabled();
 // index++
 }
+
 renderQuiz();
 
 function nextEnabled(){
@@ -237,12 +238,27 @@ function previousEnabled(){
     previousBtn.disabled = false
     
 }
-container.style.display ="none"
+// container.style.display ="none"
 function hideform(){
-  var form=document.getElementsByClassName("form")[0]
-  console.log(form);
-  
-  form.style.display ="none"
-  container.style.display ="block"
-  container.style.display ="flex"
+  var name = document.getElementById("floatingInput").value
+  var email = document.getElementById("floatingemail").value
+  var password = document.getElementById("floatingPassword").value
+ 
+ if(!name){
+  Swal.fire("Plz Enter your name!");
+ }else if(!email){
+ Swal.fire("Plz Enter your email!");
+ }else if(!email.includes("@")){
+  Swal.fire("Email must contain @ !");
+}else if(!password){
+ Swal.fire("Plz Enter your email!");
+ }else{
+    window.open("quize.html")
+ }
+  // var form=document.getElementsByClassName("form")[0]
+  // console.log(form);
+  //  window.open("quize.html","width=420,height=380, left=500,top=500")
+  // form.style.display ="none"
+  // container.style.display ="block"
+  // container.style.display ="flex"
 }
